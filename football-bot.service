@@ -1,0 +1,39 @@
+# Fichier de service systemd pour le bot
+# À placer dans /etc/systemd/system/football-bot.service
+
+[Unit]
+Description=Football Prediction Bot - Bot Telegram de Pronostics IA
+After=network.target
+
+[Service]
+Type=simple
+User=YOUR_USERNAME
+Group=YOUR_USERNAME
+WorkingDirectory=/path/to/football_prediction_bot
+Environment="PATH=/path/to/football_prediction_bot/venv/bin"
+ExecStart=/path/to/football_prediction_bot/venv/bin/python main.py
+Restart=always
+RestartSec=10
+
+# Logs
+StandardOutput=append:/var/log/football-bot/output.log
+StandardError=append:/var/log/football-bot/error.log
+
+[Install]
+WantedBy=multi-user.target
+
+# Instructions d'installation:
+# 1. Remplacez YOUR_USERNAME par votre nom d'utilisateur
+# 2. Remplacez /path/to/football_prediction_bot par le chemin réel
+# 3. Copiez ce fichier dans /etc/systemd/system/football-bot.service
+# 4. Créez le dossier de logs: sudo mkdir -p /var/log/football-bot
+# 5. Donnez les permissions: sudo chown YOUR_USERNAME:YOUR_USERNAME /var/log/football-bot
+# 6. Rechargez systemd: sudo systemctl daemon-reload
+# 7. Activez le service: sudo systemctl enable football-bot
+# 8. Démarrez le service: sudo systemctl start football-bot
+# 9. Vérifiez le statut: sudo systemctl status football-bot
+#
+# Commandes utiles:
+# - Voir les logs: sudo journalctl -u football-bot -f
+# - Redémarrer: sudo systemctl restart football-bot
+# - Arrêter: sudo systemctl stop football-bot
